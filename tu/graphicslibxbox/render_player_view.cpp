@@ -842,6 +842,26 @@ extern "C" void player_view_draw_static_lighting_composite(const c_player_view *
 struct structure_camera_fx_palette_entry;
 
 
+// [display] fov and viewmodel_fov are gameplay settings: the UI shell's
+// menu backgrounds and cinematics keep their authored framing.
+static bool player_view_fov_in_gameplay()
+{
+    game_globals_storage *globals = tls_game_globals();
+    return globals != 0 && game_in_progress(globals) && globals->options.game_mode != 3 &&
+           !(cinematic_globals != 0 && cinematic_globals->in_progress);
+}
+
+// The tangent-domain scale [display] fov widens the player's render camera by (1: the game's own view).
+static float player_view_fov_scale()
+{
+    const unsigned int fov_degrees = port_config_fov();
+    if (fov_degrees == 0)
+        return 1.0f;
+    const float radians_per_degree = 0.017453292519943295f;
+    const float stock = 0.785f * atanf(tanf(0.5f * g_observer_default_field_of_view) / k_observer_default_aspect_ratio);
+    return tanf(radians_per_degree * 0.5f * (float)fov_degrees) * (9.0f / 16.0f) / tanf(stock);
+}
+
 // @address 0x148240 ?setup_camera@c_player_view@@QAAXJJJJPBUs_observer_result@@_N@Z
 void c_player_view::setup_camera(long user, long count, long index, long controller, const s_observer_result *observer, bool unused)
 {
@@ -893,17 +913,11 @@ void c_player_view::setup_camera(long user, long count, long index, long control
     // PC (docs/fov-and-center-crosshair-plan.md): the player's field of view, on the local render camera only, and
     // only in gameplay: the UI shell's menu backgrounds, cinematics and the observer's own projection keep their
     // authored framing. The tangent-domain rescale makes zoom narrow it proportionally.
-    game_globals_storage *globals = tls_game_globals();
-    const bool in_gameplay = globals != 0 && game_in_progress(globals) && globals->options.game_mode != 3;
-    if (observer && in_gameplay && !(cinematic_globals != 0 && cinematic_globals->in_progress))
+    if (observer && player_view_fov_in_gameplay())
     {
-        const unsigned int fov_degrees = port_config_fov();
-        if (fov_degrees != 0)
+        const float scale = player_view_fov_scale();
+        if (scale != 1.0f)
         {
-            const float radians_per_degree = 0.017453292519943295f;
-            const float stock = 0.785f * atanf(tanf(0.5f * g_observer_default_field_of_view) /
-                                               k_observer_default_aspect_ratio);
-            const float scale = tanf(radians_per_degree * 0.5f * (float)fov_degrees) * (9.0f / 16.0f) / tanf(stock);
             camera->vertical_field_of_view = 2.0f * atanf(tanf(0.5f * camera->vertical_field_of_view) * scale);
             camera->field_of_view_scale *= scale;
         }
@@ -1163,20 +1177,41 @@ extern "C" void render_player_view_setup_first_person_camera(c_first_person_view
 #else
     const float split_aspect_ratio = 1.8f;
 #endif
-    if (width > 0.0001f)
+    // PC (docs/fov-and-center-crosshair-plan.md): the weapon and hands' own view, apart from [display] fov. Stock (0)
+    // is the game's own camera angle from before that setting widened it, so a wider world does not stretch a gun held
+    // against the camera; a value is the weapon's own width, horizontal degrees at 16:9. Stock keeps the game's own
+    // first-person scale and split-screen reductions, a value replaces them; zoom narrows either.
+    const bool gameplay = player_view_fov_in_gameplay();
+    const unsigned int viewmodel_fov_degrees = port_config_viewmodel_fov();
+    if (gameplay && viewmodel_fov_degrees != 0)
     {
-        if ((float)(camera->window_pixel_bounds.x1 - camera->window_pixel_bounds.x0) / width > split_aspect_ratio)
+        camera->vertical_field_of_view =
+            2.0f * atanf(tanf(0.5f * 0.017453292519943295f * (float)viewmodel_fov_degrees) * (9.0f / 16.0f));
+    }
+    else
+    {
+        if (gameplay)
         {
-            if (camera->window_pixel_bounds.y0 > 0)
-                camera->vertical_field_of_view *= 0.7f;
+            const float world_scale = player_view_fov_scale();
+            if (world_scale != 1.0f)
+                camera->vertical_field_of_view =
+                    2.0f * atanf(tanf(0.5f * camera->vertical_field_of_view) / world_scale);
+        }
+        if (width > 0.0001f)
+        {
+            if ((float)(camera->window_pixel_bounds.x1 - camera->window_pixel_bounds.x0) / width > split_aspect_ratio)
+            {
+                if (camera->window_pixel_bounds.y0 > 0)
+                    camera->vertical_field_of_view *= 0.7f;
+                else
+                    camera->vertical_field_of_view *= 0.73f;
+            }
             else
-                camera->vertical_field_of_view *= 0.73f;
+                camera->vertical_field_of_view *= c_first_person_view::m_fov_scale;
         }
         else
             camera->vertical_field_of_view *= c_first_person_view::m_fov_scale;
     }
-    else
-        camera->vertical_field_of_view *= c_first_person_view::m_fov_scale;
     float chud_scale = MAX(chud_get_cinematic_fov_scale(), 0.0001f);
     camera->vertical_field_of_view /= chud_scale;
     if (scale_far)

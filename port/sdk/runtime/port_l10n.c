@@ -674,6 +674,22 @@ static const char *const k_l10n[PORT_L10N_STR_COUNT][PORT_L10N_LANG_COUNT] = {
         "視野寬度：16:9 下為 80 至 120 度。原始為遊戲原本的視野；較寬的螢幕會依比例加寬。",
         "A largura da visão: 80 a 120 graus em 16:9. Original é a do jogo; telas mais largas a ampliam igualmente."
     },
+    [PORT_L10N_SET_VIEWMODEL_FOV] = {
+        "Weapon Field of View", "武器の視野角", "Waffen-Sichtfeld", "Champ de vision de l'arme",
+        "Campo de visión del arma", "Campo de visión del arma", "Campo visivo dell'arma", "무기 시야각", "武器視野", "Campo de visão da arma"
+    },
+    [PORT_L10N_SET_VIEWMODEL_FOV_ABOUT] = {
+        "The gun and hands' own width, apart from the view: Original keeps their authored view, so a wider view does not stretch the gun.",
+        "銃と手の視野角を本体の視野と別に設定します。オリジナルは製作者の視野を保つため、広い視野でも銃が伸びません。",
+        "Die eigene Breite von Waffe und Händen, getrennt von der Sicht: Original behält ihre vorgegebene Sicht, damit eine weitere Sicht die Waffe nicht verzerrt.",
+        "La largeur propre de l'arme et des mains, distincte de la vue: Original garde leur vue d'origine, ainsi une vue plus large n'étire pas l'arme.",
+        "La anchura propia del arma y las manos, aparte de la vista: Original mantiene su vista original, así una vista más amplia no estira el arma.",
+        "La anchura propia del arma y las manos, aparte de la vista: Original mantiene su vista original, así una vista más amplia no estira el arma.",
+        "L'ampiezza propria dell'arma e delle mani, separata dalla visuale: Originale mantiene la loro visuale, così una visuale più ampia non allunga l'arma.",
+        "총과 손의 시야각을 본체 시야와 별도로 설정합니다. 원본은 제작된 시야를 유지하므로 넓은 시야에서도 총이 늘어나지 않습니다.",
+        "槍與雙手的視野寬度，與主視野分開設定：原始會保留原本的視野，因此較寬的視野不會拉長槍身。",
+        "A largura própria da arma e das mãos, separada da visão: Original mantém a visão criada, assim uma visão mais ampla não estica a arma."
+    },
     [PORT_L10N_SET_CENTER_CROSSHAIR] = {
         "Center Crosshair", "クロスヘアを中央に", "Fadenkreuz zentrieren", "Centrer le réticule",
         "Centrar el punto de mira", "Centrar el punto de mira", "Centra il mirino", "조준선 중앙 정렬", "準心置中", "Centralizar a mira"

@@ -61,6 +61,7 @@ static const char *const k_shadow_resolutions[] = { "512", "1024", "2048", 0 };
 static const char *const k_languages[] = { "auto", "en", "ja", "de", "fr", "es", "es-mx", "it", "ko", "zh-tw", "zh-cn", "pt", "pl", 0 };
 static const char *const k_kbm_presets[] = { "modern", "classic", 0 }; // port_kbm_preset's order
 static const char *const k_fovs[] = { "0", "80", "85", "90", "95", "100", "105", "110", "115", "120", 0 };
+static const char *const k_viewmodel_fovs[] = { "0", "60", "70", "80", "90", "100", "110", "120", 0 };
 
 typedef struct {
     int section;
@@ -110,6 +111,8 @@ static const config_setting k_settings[PORT_SETTING_COUNT] = {
       "UI, subtitle and announcer language: auto (system locale, fallback English), en, fr, de, es, es-mx, it, pt, ja, ko, zh-tw" },
     { k_section_display, "fov", "HALO3_FOV", k_kind_choice, 1, 0, 0, k_fovs, "0",
       "the view's field of view: 0 (the game's own) or 80 to 120, horizontal degrees at 16:9" },
+    { k_section_display, "viewmodel_fov", "HALO3_VIEWMODEL_FOV", k_kind_choice, 1, 0, 0, k_viewmodel_fovs, "0",
+      "the weapon and hands' field of view: 0 (the weapon's own) or 60 to 120, horizontal degrees at 16:9" },
     { k_section_display, "center_crosshair", "HALO3_CENTER_CROSSHAIR", k_kind_flag, 1, 0, 0, 0, "0",
       "the reticle: 0 (lowered, as the game draws it) or 1 (centred in the screen)" },
     { k_section_audio, "backend", "HALO3_AUDIO_BACKEND", k_kind_text, 0, 0, 0, 0, "auto",
@@ -175,7 +178,9 @@ static int exported(int setting)
            setting != PORT_SETTING_SPLITSCREEN_QUALITY &&
            setting != PORT_SETTING_SPLITSCREEN_SYMMETRIC_HUD && setting != PORT_SETTING_LANGUAGE &&
            setting != PORT_SETTING_MIC_DEVICE && setting != PORT_SETTING_COOP_4P &&
-           setting != PORT_SETTING_FOV && setting != PORT_SETTING_CENTER_CROSSHAIR;
+           setting != PORT_SETTING_FOV && setting != PORT_SETTING_VIEWMODEL_FOV &&
+           setting != PORT_SETTING_CENTER_CROSSHAIR;
+
 }
 
 static const char k_file_comment[] =
@@ -226,6 +231,7 @@ static struct {
     int splitscreen_full_quality;
     int splitscreen_symmetric_hud;
     unsigned int fov;
+    unsigned int viewmodel_fov;
     int center_crosshair;
     int coop_4p;
     int raw_mouse;
@@ -335,6 +341,13 @@ static unsigned int fov_value(const char *text)
 {
     unsigned long n;
     return number_of(text, length_of(text), &n) && (n == 0 || (n >= 80 && n <= 120)) ? (unsigned int)n : 0;
+}
+
+// The weapon's field of view as port_config_viewmodel_fov gives it: 0 (the weapon's own) or 60..120.
+static unsigned int viewmodel_fov_value(const char *text)
+{
+    unsigned long n;
+    return number_of(text, length_of(text), &n) && (n == 0 || (n >= 60 && n <= 120)) ? (unsigned int)n : 0;
 }
 
 // A decimal ("1", "2.5", ".75", "1.25"), all of `text`, in hundredths (a third decimal rounds). Returns 0 when it is
@@ -1293,6 +1306,8 @@ void port_config_init(void)
         __atomic_store_n(&g_config_cache.splitscreen_symmetric_hud, on >= 0 ? on : 1, __ATOMIC_RELAXED);
         v = g_config.locked[PORT_SETTING_FOV] ? g_config.launch[PORT_SETTING_FOV] : g_config.value[PORT_SETTING_FOV];
         __atomic_store_n(&g_config_cache.fov, fov_value(v), __ATOMIC_RELAXED);
+        v = g_config.locked[PORT_SETTING_VIEWMODEL_FOV] ? g_config.launch[PORT_SETTING_VIEWMODEL_FOV] : g_config.value[PORT_SETTING_VIEWMODEL_FOV];
+        __atomic_store_n(&g_config_cache.viewmodel_fov, viewmodel_fov_value(v), __ATOMIC_RELAXED);
         v = g_config.locked[PORT_SETTING_CENTER_CROSSHAIR] ? g_config.launch[PORT_SETTING_CENTER_CROSSHAIR] : g_config.value[PORT_SETTING_CENTER_CROSSHAIR];
         on = flag_of(v, length_of(v));
         __atomic_store_n(&g_config_cache.center_crosshair, on >= 0 ? on : 0, __ATOMIC_RELAXED);
@@ -1450,6 +1465,9 @@ int port_config_set(int setting, const char *value)
                 break;
             case PORT_SETTING_FOV:
                 __atomic_store_n(&g_config_cache.fov, fov_value(v), __ATOMIC_RELAXED);
+                break;
+            case PORT_SETTING_VIEWMODEL_FOV:
+                __atomic_store_n(&g_config_cache.viewmodel_fov, viewmodel_fov_value(v), __ATOMIC_RELAXED);
                 break;
             case PORT_SETTING_CENTER_CROSSHAIR:
                 on = flag_of(v, length_of(v));
@@ -1733,6 +1751,17 @@ PORT_MS_ABI unsigned int port_config_fov(void)
     current(PORT_SETTING_FOV, value);
     config_unlock();
     return fov_value(value);
+}
+
+PORT_MS_ABI unsigned int port_config_viewmodel_fov(void)
+{
+    if (__builtin_expect(__atomic_load_n(&g_config.initialized, __ATOMIC_ACQUIRE), 1))
+        return __atomic_load_n(&g_config_cache.viewmodel_fov, __ATOMIC_RELAXED);
+    char value[PORT_CONFIG_VALUE];
+    config_lock();
+    current(PORT_SETTING_VIEWMODEL_FOV, value);
+    config_unlock();
+    return viewmodel_fov_value(value);
 }
 
 PORT_MS_ABI int port_config_center_crosshair(void)

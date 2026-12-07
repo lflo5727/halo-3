@@ -65,6 +65,10 @@ static port_setting_descriptor k_gameplay_rows[] = {
     { PORT_SETTING_FOV, "Field of View", "The view's width: 80 to 120 degrees across at 16:9. Original is the game's own; wider screens widen it alike.",
       { "0", "80", "85", "90", "95", "100", "105", "110", "115", "120" },
       { "Original", "80", "85", "90", "95", "100", "105", "110", "115", "120" } },
+    { PORT_SETTING_VIEWMODEL_FOV, "Weapon Field of View", "The gun and hands' own width, apart from the view: Original keeps their authored view, so a wider view does not stretch the gun.",
+      { "0", "60", "70", "80", "90", "100", "110", "120" },
+      { "Original", "60", "70", "80", "90", "100", "110", "120" } },
+
     { PORT_SETTING_CENTER_CROSSHAIR, "Center Crosshair", "Centered puts the reticle in the middle of the screen and aims the camera down the same line.",
       { "0", "1" }, { "Halo 3 (Lowered)", "Centered" } },
 };
