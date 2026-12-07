@@ -658,6 +658,46 @@ static const char *const k_l10n[PORT_L10N_STR_COUNT][PORT_L10N_LANG_COUNT] = {
         "此光碟的遊戲文字與多人遊戲播報語言 (若無則預設為英文)。",
         "Idioma do texto e narrador multijogador deste disco (inglês se indisponível)."
     },
+    [PORT_L10N_SET_FOV] = {
+        "Field of View", "視野角", "Sichtfeld", "Champ de vision",
+        "Campo de visión", "Campo de visión", "Campo visivo", "시야각", "視野", "Campo de visão"
+    },
+    [PORT_L10N_SET_FOV_ABOUT] = {
+        "The view's width: 80 to 120 degrees across at 16:9. Original is the game's own; wider screens widen it alike.",
+        "視野の広さ: 16:9で80〜120度。オリジナルはゲーム本来の視野で、ワイド画面では同じ比率で広がります。",
+        "Die Breite der Sicht: 80 bis 120 Grad bei 16:9. Original ist die eigene Sicht des Spiels; breitere Bildschirme erweitern sie gleichermaßen.",
+        "La largeur de la vue: 80 à 120 degrés en 16:9. Original est la vue du jeu; les écrans plus larges l'élargissent de même.",
+        "La anchura de la vista: 80 a 120 grados en 16:9. Original es la del juego; las pantallas más anchas la amplían igual.",
+        "La anchura de la vista: 80 a 120 grados en 16:9. Original es la del juego; las pantallas más anchas la amplían igual.",
+        "L'ampiezza della visuale: da 80 a 120 gradi in 16:9. Originale è quella del gioco; gli schermi più larghi la allargano allo stesso modo.",
+        "시야의 너비: 16:9에서 80~120도. 원본은 게임 자체의 시야이며, 더 넓은 화면에서는 같은 비율로 넓어집니다.",
+        "視野寬度：16:9 下為 80 至 120 度。原始為遊戲原本的視野；較寬的螢幕會依比例加寬。",
+        "A largura da visão: 80 a 120 graus em 16:9. Original é a do jogo; telas mais largas a ampliam igualmente."
+    },
+    [PORT_L10N_SET_CENTER_CROSSHAIR] = {
+        "Center Crosshair", "クロスヘアを中央に", "Fadenkreuz zentrieren", "Centrer le réticule",
+        "Centrar el punto de mira", "Centrar el punto de mira", "Centra il mirino", "조준선 중앙 정렬", "準心置中", "Centralizar a mira"
+    },
+    [PORT_L10N_SET_CENTER_CROSSHAIR_ABOUT] = {
+        "Centered puts the reticle in the middle of the screen and aims the camera down the same line.",
+        "中央にすると照準が画面中央に表示され、カメラも同じ線上を向きます。",
+        "Zentriert setzt das Fadenkreuz in die Bildmitte und richtet die Kamera auf dieselbe Linie.",
+        "Centré place le réticule au milieu de l'écran et aligne la caméra sur la même ligne.",
+        "Centrado coloca el punto de mira en el centro de la pantalla y apunta la cámara en esa misma línea.",
+        "Centrado coloca el punto de mira en el centro de la pantalla y apunta la cámara en esa misma línea.",
+        "Centrato mette il mirino al centro dello schermo e punta la telecamera sulla stessa linea.",
+        "중앙에 놓으면 조준선이 화면 중앙에 표시되고 카메라도 같은 선을 향합니다.",
+        "置中會將準心放在畫面中央，並讓攝影機對準同一條線。",
+        "Centralizada coloca a mira no centro da tela e aponta a câmera na mesma linha."
+    },
+    [PORT_L10N_SET_CENTER_CROSSHAIR_LOWERED] = {
+        "Halo 3 (Lowered)", "Halo 3 (下段)", "Halo 3 (tiefer)", "Halo 3 (abaissé)",
+        "Halo 3 (bajo)", "Halo 3 (bajo)", "Halo 3 (in basso)", "Halo 3 (아래)", "Halo 3 (下移)", "Halo 3 (abaixado)"
+    },
+    [PORT_L10N_CENTERED] = {
+        "Centered", "中央", "Zentriert", "Centré",
+        "Centrado", "Centrado", "Centrato", "중앙", "置中", "Centralizado"
+    },
 
     // ---- Audio & Network settings ----
     [PORT_L10N_SET_MICROPHONE] = {

@@ -62,6 +62,11 @@ static port_setting_descriptor k_gameplay_rows[] = {
       { "0", "1" }, { "Off", "On" } },
     { PORT_SETTING_LANGUAGE, "Language", "Game text and multiplayer announcer language from this disc (defaults to English if unavailable).",
       { "auto", "en" }, { "Auto (System)", "English" } },
+    { PORT_SETTING_FOV, "Field of View", "The view's width: 80 to 120 degrees across at 16:9. Original is the game's own; wider screens widen it alike.",
+      { "0", "80", "85", "90", "95", "100", "105", "110", "115", "120" },
+      { "Original", "80", "85", "90", "95", "100", "105", "110", "115", "120" } },
+    { PORT_SETTING_CENTER_CROSSHAIR, "Center Crosshair", "Centered puts the reticle in the middle of the screen and aims the camera down the same line.",
+      { "0", "1" }, { "Halo 3 (Lowered)", "Centered" } },
 };
 
 static const port_setting_descriptor k_audio_network_rows[] = {

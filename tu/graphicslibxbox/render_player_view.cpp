@@ -191,6 +191,8 @@ __declspec(thread) render_player_view_camera_settings *g_player_view_camera_sett
 #include "effects/decal_system_types.h"
 #include "render/camera_fx_values.h"
 #include "../../port/probe/splitscreen_view.h"
+#include "../../port/sdk/runtime/port_config.h"
+#include "game/game_state_accessors.h"
 #include "scenario/scenario_structure_bsp_reference.h"
 #include "structures/structure_bsp_tag.h"
 #include "main/main_render_types.h"
@@ -888,6 +890,24 @@ void c_player_view::setup_camera(long user, long count, long index, long control
         break;
     }
     render_view_initialize_camera(camera, observer);
+    // PC (docs/fov-and-center-crosshair-plan.md): the player's field of view, on the local render camera only, and
+    // only in gameplay: the UI shell's menu backgrounds, cinematics and the observer's own projection keep their
+    // authored framing. The tangent-domain rescale makes zoom narrow it proportionally.
+    game_globals_storage *globals = tls_game_globals();
+    const bool in_gameplay = globals != 0 && game_in_progress(globals) && globals->options.game_mode != 3;
+    if (observer && in_gameplay && !(cinematic_globals != 0 && cinematic_globals->in_progress))
+    {
+        const unsigned int fov_degrees = port_config_fov();
+        if (fov_degrees != 0)
+        {
+            const float radians_per_degree = 0.017453292519943295f;
+            const float stock = 0.785f * atanf(tanf(0.5f * g_observer_default_field_of_view) /
+                                               k_observer_default_aspect_ratio);
+            const float scale = tanf(radians_per_degree * 0.5f * (float)fov_degrees) * (9.0f / 16.0f) / tanf(stock);
+            camera->vertical_field_of_view = 2.0f * atanf(tanf(0.5f * camera->vertical_field_of_view) * scale);
+            camera->field_of_view_scale *= scale;
+        }
+    }
     if (observer)
     {
         const render_player_view_observer_flags *const &source = &observer->flags;
