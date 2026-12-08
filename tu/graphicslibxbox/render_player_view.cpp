@@ -910,7 +910,7 @@ void c_player_view::setup_camera(long user, long count, long index, long control
         break;
     }
     render_view_initialize_camera(camera, observer);
-    // PC (docs/fov-and-center-crosshair-plan.md): the player's field of view, on the local render camera only, and
+    // the player's field of view, on the local render camera only, and
     // only in gameplay: the UI shell's menu backgrounds, cinematics and the observer's own projection keep their
     // authored framing. The tangent-domain rescale makes zoom narrow it proportionally.
     if (observer && player_view_fov_in_gameplay())
@@ -1177,7 +1177,7 @@ extern "C" void render_player_view_setup_first_person_camera(c_first_person_view
 #else
     const float split_aspect_ratio = 1.8f;
 #endif
-    // PC (docs/fov-and-center-crosshair-plan.md): the weapon and hands' own view, apart from [display] fov. Stock (0)
+    // the weapon and hands' own view, apart from [display] fov. Stock (0)
     // is the game's own camera angle from before that setting widened it, so a wider world does not stretch a gun held
     // against the camera; a value is the weapon's own width, horizontal degrees at 16:9. Stock keeps the game's own
     // first-person scale and split-screen reductions, a value replaces them; zoom narrows either.
