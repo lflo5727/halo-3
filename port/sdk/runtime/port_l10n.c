@@ -714,6 +714,22 @@ static const char *const k_l10n[PORT_L10N_STR_COUNT][PORT_L10N_LANG_COUNT] = {
         "Centered", "中央", "Zentriert", "Centré",
         "Centrado", "Centrado", "Centrato", "중앙", "置中", "Centralizado"
     },
+    [PORT_L10N_SET_RETICLE_SCALE] = {
+        "Reticle Scale", "照準スケール", "Fadenkreuzgröße", "Taille du réticule",
+        "Tamaño del punto de mira", "Tamaño del punto de mira", "Dimensione mirino", "조준선 크기", "準心大小", "Tamanho da mira"
+    },
+    [PORT_L10N_SET_RETICLE_SCALE_ABOUT] = {
+        "Scales the crosshair in the middle of the screen: 50% to 200% (100% keeps the game's own size).",
+        "画面中央の照準の大きさを変更します: 50%〜200% (100%はゲーム本来の大きさ)。",
+        "Skaliert das Fadenkreuz in der Bildmitte: 50% bis 200% (100% behält die Größe des Spiels).",
+        "Redimensionne le réticule au milieu de l'écran: 50 % à 200 % (100 % garde la taille du jeu).",
+        "Escala el punto de mira en el centro de la pantalla: 50% a 200% (100% mantiene el tamaño del juego).",
+        "Escala el punto de mira en el centro de la pantalla: 50% a 200% (100% mantiene el tamaño del juego).",
+        "Ridimensiona il mirino al centro dello schermo: dal 50% al 200% (100% mantiene la dimensione del gioco).",
+        "화면 중앙의 조준선 크기를 조절합니다: 50%~200% (100%는 게임 본래의 크기).",
+        "縮放畫面中央的準心大小：50% 至 200%（100% 維持遊戲原本大小）。",
+        "Redimensiona a mira no centro da tela: 50% a 200% (100% mantém o tamanho do jogo)."
+    },
 
     // ---- Audio & Network settings ----
     [PORT_L10N_SET_MICROPHONE] = {
